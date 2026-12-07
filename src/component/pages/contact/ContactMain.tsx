@@ -4,21 +4,10 @@ import scss from "./ContactMain.module.scss";
 import { MdOutlineMailOutline } from "react-icons/md";
 import { IoLocationOutline } from "react-icons/io5";
 import { FiMessageSquare } from "react-icons/fi";
-import { SubmitHandler, useForm } from "react-hook-form";
 import Link from "next/link";
-import { ToastContainer, toast } from "react-toastify";
 import { FaInstagram, FaLinkedinIn, FaYoutube } from "react-icons/fa";
 
-interface IContact {
-  name: string;
-  email: string;
-  company: string;
-  phone: string;
-  message: string;
-}
-
 const ContactMain = () => {
-  const { register, handleSubmit, reset } = useForm<IContact>();
   const companyBlock = [
     {
       icon: <LuPhone />,
@@ -48,55 +37,8 @@ const ContactMain = () => {
     },
   ];
 
-  const onMessage: SubmitHandler<IContact> = async (data) => {
-    try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          access_key: "aa9ef760-457e-4dc2-b8a0-c91d877e397d",
-          subject: `New Contact Message from ${data.name}`,
-          from_name: "Conveyore Website",
-          name: data.name,
-          email: data.email,
-          phone: data.phone,
-          company: data.company || "No company",
-          message: data.message,
-        }),
-      });
-
-      const result = await response.json();
-
-      if (!result.success) {
-        throw new Error(result.message || "Form submission failed");
-      }
-
-      reset();
-      toast.success("Message sent successfully!", {
-        position: "top-right",
-        autoClose: 5000,
-        hideProgressBar: false,
-        closeOnClick: false,
-        pauseOnHover: true,
-        draggable: true,
-        progress: undefined,
-        theme: "light",
-      });
-    } catch {
-      toast.error("Something went wrong. Please try again.", {
-        position: "top-right",
-        autoClose: 5000,
-        theme: "light",
-      });
-    }
-  };
-
   return (
     <section className={scss.ContactMain}>
-      <ToastContainer />
       <div className="container">
         <div className={scss.content}>
           <h5>GET IN TOUCH</h5>
@@ -195,61 +137,6 @@ const ContactMain = () => {
                     </div>
                   </div>
                 </div>
-              </div>
-            </div>
-            <div className={scss.inputData}>
-              <div className={scss.inputs}>
-                <h3>Send Us a Message</h3>
-                <form onSubmit={handleSubmit(onMessage)}>
-                  <div className={scss.inpBlock}>
-                    <h4>Name*</h4>
-                    <input
-                      type="text"
-                      placeholder="Your name"
-                      {...register("name", { required: true })}
-                    />
-                  </div>
-                  <div className={scss.inpBlock}>
-                    <h4>Email*</h4>
-                    <input
-                      type="email"
-                      placeholder="Your email"
-                      {...register("email", { required: true })}
-                    />
-                  </div>
-                  <div className={scss.inpBlock}>
-                    <h4>Company (Optional)</h4>
-                    <input
-                      type="text"
-                      placeholder="Your company"
-                      {...register("company", { required: false })}
-                    />
-                  </div>
-                  <div className={scss.inpBlock}>
-                    <h4>Phone*</h4>
-                    <input
-                      type="number"
-                      placeholder="Your phone number"
-                      {...register("phone", { required: true })}
-                    />
-                  </div>
-                  <div className={scss.messageBlock}>
-                    <h4>Message*</h4>
-                    <textarea
-                      placeholder="Tell us about your needs..."
-                      {...register("message", { required: true })}
-                    />
-                  </div>
-                  <button type="submit">Send Message</button>
-                </form>
-              </div>
-              <div className={scss.texts}>
-                <h6>
-                  We guarantee the confidentiality of your data. They will not
-                  be transferred to third parties.
-                </h6>
-                <h1>Any questions? Send a message</h1>
-                <h5>MESSAGE</h5>
               </div>
             </div>
           </div>
