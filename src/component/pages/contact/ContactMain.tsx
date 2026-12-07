@@ -121,10 +121,20 @@ const ContactMain = () => {
                     <span>{el.icon}</span>
                     <h3>{el.title}</h3>
                     <div className={scss.data}>
-                      <Link href={el.href1} target="_blank">
+                      <Link
+                        href={el.href1}
+                        target={
+                          el.href1.startsWith("http") ? "_blank" : undefined
+                        }
+                      >
                         {el.data1}
                       </Link>
-                      <Link href={el.href2} target="_blank">
+                      <Link
+                        href={el.href2}
+                        target={
+                          el.href2.startsWith("http") ? "_blank" : undefined
+                        }
+                      >
                         {el.data2}
                       </Link>
                     </div>
