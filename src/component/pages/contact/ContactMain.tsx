@@ -6,7 +6,6 @@ import { IoLocationOutline } from "react-icons/io5";
 import { FiMessageSquare } from "react-icons/fi";
 import { SubmitHandler, useForm } from "react-hook-form";
 import Link from "next/link";
-import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
 import { FaInstagram, FaLinkedinIn, FaYoutube } from "react-icons/fa";
 
@@ -86,7 +85,7 @@ const ContactMain = () => {
         progress: undefined,
         theme: "light",
       });
-    } catch (error) {
+    } catch {
       toast.error("Something went wrong. Please try again.", {
         position: "top-right",
         autoClose: 5000,
@@ -121,22 +120,32 @@ const ContactMain = () => {
                     <span>{el.icon}</span>
                     <h3>{el.title}</h3>
                     <div className={scss.data}>
-                      <Link
+                      <a
                         href={el.href1}
                         target={
                           el.href1.startsWith("http") ? "_blank" : undefined
                         }
+                        rel={
+                          el.href1.startsWith("http")
+                            ? "noopener noreferrer"
+                            : undefined
+                        }
                       >
                         {el.data1}
-                      </Link>
-                      <Link
+                      </a>
+                      <a
                         href={el.href2}
                         target={
                           el.href2.startsWith("http") ? "_blank" : undefined
                         }
+                        rel={
+                          el.href2.startsWith("http")
+                            ? "noopener noreferrer"
+                            : undefined
+                        }
                       >
                         {el.data2}
-                      </Link>
+                      </a>
                     </div>
                   </div>
                 ))}
