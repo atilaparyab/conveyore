@@ -51,27 +51,28 @@ const ContactMain = () => {
 
   const onMessage: SubmitHandler<IContact> = async (data) => {
     try {
-      const formData = new FormData();
-      formData.append("name", data.name);
-      formData.append("email", data.email);
-      formData.append("phone", data.phone);
-      formData.append("company", data.company || "No company");
-      formData.append("message", data.message);
-      formData.append("_subject", `New Contact Message from ${data.name}`);
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: "21f9a2c4-d18c-4bf5-904c-d839a1a2db3d",
+          subject: `New Contact Message from ${data.name}`,
+          from_name: "Conveyore Website",
+          name: data.name,
+          email: data.email,
+          phone: data.phone,
+          company: data.company || "No company",
+          message: data.message,
+        }),
+      });
 
-      const response = await fetch(
-        "https://formsubmit.co/ajax/info@conveyore.com",
-        {
-          method: "POST",
-          body: formData,
-          headers: {
-            Accept: "application/json",
-          },
-        }
-      );
+      const result = await response.json();
 
-      if (!response.ok) {
-        throw new Error("Form submission failed");
+      if (!result.success) {
+        throw new Error(result.message || "Form submission failed");
       }
 
       reset();
