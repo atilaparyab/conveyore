@@ -33,9 +33,9 @@ const ContactMain = () => {
       icon: <MdOutlineMailOutline />,
       title: "Email",
       data1: "gulia@torkas.com",
-      data2: "tork@torkas.com",
+      data2: "info@conveyore.com",
       href1: "mailto:gulia@torkas.com",
-      href2: "mailto:gulia@torkas.com",
+      href2: "mailto:info@conveyore.com",
     },
     {
       icon: <IoLocationOutline />,
@@ -49,36 +49,44 @@ const ContactMain = () => {
     },
   ];
 
-  const onMessage: SubmitHandler<IContact> = (data) => {
-    const my_id = `-1002250320329`;
-    const token = `7688937063:AAG4A_MPK6qmjPmakqmauD3bSSI3nWCu2uQ`;
-    const api_key = `https://api.telegram.org/bot${token}/sendMessage`;
+  const onMessage: SubmitHandler<IContact> = async (data) => {
+    try {
+      await axios.post(
+        "https://formsubmit.co/ajax/info@conveyore.com",
+        {
+          name: data.name,
+          email: data.email,
+          phone: data.phone,
+          company: data.company || "No company",
+          message: data.message,
+          _subject: `New Contact Message from ${data.name}`,
+        },
+        {
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+        }
+      );
 
-    const newProduct = {
-      chat_id: my_id,
-      parse_model: "html",
-      text: `
-        Tork A.S client
-        Client name: ${data.name}
-        Client email: ${data.email}
-        Client phone: ${data.phone}
-        Client company: ${data.company ? data.company : "no company"}
-        Client message: ${data.message}
-      `,
-    };
-
-    axios.post(api_key, newProduct);
-    reset();
-    toast.success("Message sent successfully!", {
-      position: "top-right",
-      autoClose: 5000,
-      hideProgressBar: false,
-      closeOnClick: false,
-      pauseOnHover: true,
-      draggable: true,
-      progress: undefined,
-      theme: "light",
-    });
+      reset();
+      toast.success("Message sent successfully!", {
+        position: "top-right",
+        autoClose: 5000,
+        hideProgressBar: false,
+        closeOnClick: false,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "light",
+      });
+    } catch (error) {
+      toast.error("Something went wrong. Please try again.", {
+        position: "top-right",
+        autoClose: 5000,
+        theme: "light",
+      });
+    }
   };
 
   return (
@@ -126,21 +134,21 @@ const ContactMain = () => {
                     <h3>Customer Support Hours</h3>
                     <div className={scss.icons}>
                       <Link
-                        href="https://www.linkedin.com/company/torkascom/"
+                        href="https://www.linkedin.com/company/conveyore/"
                         target="_blank"
                         className={scss.linkedin}
                       >
                         <FaLinkedinIn />
                       </Link>
                       <Link
-                        href="https://www.youtube.com/@torkascom"
+                        href="https://www.youtube.com/@ConveyorE"
                         target="_blank"
                         className={scss.youtube}
                       >
                         <FaYoutube />
                       </Link>
                       <Link
-                        href="https://www.instagram.com/torkas_mekatronik?igsh=MWx1MnUzdnQ2OGltNQ%3D%3D&utm_source=qr"
+                        href="https://www.instagram.com/conveyore/"
                         target="_blank"
                         className={scss.instagram}
                       >
