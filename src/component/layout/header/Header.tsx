@@ -300,7 +300,7 @@ const Header = () => {
           </a>
           <a
             className={scss.email}
-            onClick={() => window.open("mailto:gulia@torkas.com")}
+            onClick={() => window.open("mailto:info@conveyore.com")}
           >
             <MdOutlineMail />
           </a>
