@@ -51,23 +51,28 @@ const ContactMain = () => {
 
   const onMessage: SubmitHandler<IContact> = async (data) => {
     try {
-      await axios.post(
+      const formData = new FormData();
+      formData.append("name", data.name);
+      formData.append("email", data.email);
+      formData.append("phone", data.phone);
+      formData.append("company", data.company || "No company");
+      formData.append("message", data.message);
+      formData.append("_subject", `New Contact Message from ${data.name}`);
+
+      const response = await fetch(
         "https://formsubmit.co/ajax/info@conveyore.com",
         {
-          name: data.name,
-          email: data.email,
-          phone: data.phone,
-          company: data.company || "No company",
-          message: data.message,
-          _subject: `New Contact Message from ${data.name}`,
-        },
-        {
+          method: "POST",
+          body: formData,
           headers: {
-            "Content-Type": "application/json",
             Accept: "application/json",
           },
         }
       );
+
+      if (!response.ok) {
+        throw new Error("Form submission failed");
+      }
 
       reset();
       toast.success("Message sent successfully!", {
